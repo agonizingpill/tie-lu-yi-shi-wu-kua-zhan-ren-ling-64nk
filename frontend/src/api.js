@@ -33,4 +33,6 @@ export const api = {
   transfers: () => request('/transfers'),
   dispatch: body => request('/transfers', body),
   receive: (code, seal) => request('/transfers/' + encodeURIComponent(code) + '/receive', {scanned_seal: seal}),
+  duplicates: () => request('/duplicates'),
+  adjudicate: (id, body) => request('/duplicates/' + id + '/verdict', body),
 };

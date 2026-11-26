@@ -56,7 +56,8 @@ def rank_search(search_id):
         start = search["travel_on"]
         bags = db.execute("""
             SELECT seal_id, category, color, description, train_no FROM sealed_bags
-            WHERE state = 'sealed' AND found_on BETWEEN %s AND %s ORDER BY seal_id LIMIT 3000
+            WHERE state = 'sealed' AND duplicate_hold = false AND found_on BETWEEN %s AND %s
+            ORDER BY seal_id LIMIT 3000
         """, (start - timedelta(days=1), start + timedelta(days=2))).fetchall()
         candidates = score_clues(search, bags)
         with db.cursor() as cursor:

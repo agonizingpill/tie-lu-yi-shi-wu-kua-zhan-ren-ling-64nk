@@ -43,6 +43,15 @@
 .notes { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 .notes li { border-bottom: 1px dotted var(--line); padding-bottom: 10px; }
 .notes b { display: block; }
+.dup-list { display: grid; gap: 14px; }
+.dup-ticket { border-top: 1px dashed var(--line); padding: 14px 0; display: grid; gap: 10px; }
+.dup-ticket:first-child { border-top: 0; }
+.dup-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dup-side { border: 1px solid var(--line); padding: 10px 12px; background: var(--chalk); display: grid; gap: 4px; }
+.dup-side small { color: var(--muted); display: block; }
+.dup-side p { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px; }
+.dup-ticket .row-toolbar { margin: 0; }
+@media (max-width: 640px) { .dup-pair { grid-template-columns: 1fr; } }
 @media (max-width: 960px) {
   .login-grid { grid-template-columns: 1fr 1fr; }
   .domain-grid, .domain-grid.search-grid, .three-prongs { grid-template-columns: 1fr; }

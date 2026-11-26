@@ -14,7 +14,8 @@ def hits(db, search_id):
         SELECT h.seal_id, h.score, h.rank, h.exact_features, h.collision_slots, h.auditable,
                b.category, b.color, b.train_no, b.state AS bag_state, b.current_station
         FROM recall_hits h JOIN sealed_bags b USING (seal_id)
-        WHERE h.search_id = %s ORDER BY h.rank
+        WHERE h.search_id = %s AND b.state <> 'voided' AND b.duplicate_hold = false
+        ORDER BY h.rank
     """, (search_id,)).fetchall()
 
 

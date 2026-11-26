@@ -3,7 +3,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, StringConstraints, field_validator
 
-from railway.enums import Category
+from railway.enums import Category, DuplicateVerdict
 
 
 def constrained(min_length, max_length):
@@ -67,3 +67,8 @@ class ArrivalReceipt(Input):
 
 class ReleaseReceipt(Input):
     scanned_seal: Seal
+
+
+class DuplicateVerdictRequest(Input):
+    verdict: DuplicateVerdict
+    void_seal: Seal | None = None

@@ -67,6 +67,7 @@ tr:hover td { background: oklch(93% .03 87); }
 .state[data-state="reserved"]::before, .state[data-state="verified"]::before,
 .state[data-state="sealed"]::before, .state[data-state="received"]::before,
 .state[data-state="released"]::before, .state[data-state="ranked"]::before { background: var(--green); }
+.state[data-state="voided"]::before, .state[data-state="moot"]::before { background: var(--line); }
 .state[data-state="dispatched"]::before, .state[data-state="queued"]::before,
 .state[data-state="in_transit"]::before, .state[data-state="failed"]::before { background: var(--orange); }
 .message { border-left: 3px solid var(--green); padding: 8px 11px; margin: 6px 0 12px; color: var(--green); background: oklch(93% .032 157); }

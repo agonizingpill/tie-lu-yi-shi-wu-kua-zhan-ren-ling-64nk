@@ -47,7 +47,8 @@ export async function registry(main) {
         '<tr><td><button class="secondary slim mono" type="button" data-seal="' + escape(bag.seal_id) + '">'
         + escape(bag.seal_id) + '</button></td><td><b>' + escape(bag.category + ' · ' + bag.color)
         + '</b><br><small>' + escape(bag.description) + '</small></td><td class="mono">' + escape(bag.train_no)
-        + '</td><td>' + escape(station(bag.current_station)) + '</td><td>' + status(bag.state) + '</td></tr>').join('')
+        + '</td><td>' + escape(station(bag.current_station)) + '</td><td>' + status(bag.state)
+        + (bag.duplicate_hold ? '<br><span class="state" data-state="queued">疑点待核</span>' : '') + '</td></tr>').join('')
       + '</tbody></table></div>' : '<p class="empty">尚无封袋。站点柜员可登记拾获件。</p>';
     panel.querySelectorAll('[data-seal]').forEach(button => button.addEventListener('click',
       () => displayLedger(button.dataset.seal)));
@@ -60,7 +61,9 @@ export async function registry(main) {
       form.reset();
       await refresh();
       await displayLedger(bag.seal_id);
-      showMessage(output, '新封袋 ' + bag.seal_id + ' 已入柜');
+      showMessage(output, bag.duplicate_hold
+        ? '新封袋 ' + bag.seal_id + ' 已入柜，发现重复登记疑点，暂不参加找物。'
+        : '新封袋 ' + bag.seal_id + ' 已入柜');
     });
   }
   await refresh();

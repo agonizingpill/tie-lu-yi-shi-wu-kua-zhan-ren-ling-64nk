@@ -21,6 +21,8 @@ def verify_claim(body, user):
             raise HTTPException(409, "缺少可核对的公开词证据，单凭哈希候选不得认领")
         if bag["state"] != BagState.SEALED:
             raise HTTPException(409, "封袋已锁给其他认领或已交付")
+        if bag["duplicate_hold"]:
+            raise HTTPException(409, "封袋有重复登记疑点待核，暂不参加认领")
         if db.execute("SELECT 1 FROM claims WHERE search_id = %s", (body.search_id,)).fetchone():
             raise HTTPException(409, "本线索单已认领另一封袋")
         if matches_proof(body.seal_id, body.answer, bag["proof_digest"]):

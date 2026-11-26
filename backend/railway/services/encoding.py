@@ -8,6 +8,23 @@ from railway.text import description_tokens, normalized
 DIMENSIONS = 64
 FEATURE_LIMIT = 160
 ALGORITHM = "FeatureHasher + sparse cosine"
+DUPLICATE_SIMILARITY = 0.5
+
+
+def description_similarity(left: str, right: str):
+    """Deterministic public-description similarity for duplicate screening.
+
+    Uses the same word/bigram tokens as clue matching, but compares them directly
+    (Jaccard) so an adjudication can be explained from the shared tokens without
+    hashing collisions.
+    """
+    left_tokens = description_tokens(left)
+    right_tokens = description_tokens(right)
+    union = left_tokens | right_tokens
+    if not union:
+        return 0.0, frozenset()
+    shared = left_tokens & right_tokens
+    return round(len(shared) / len(union), 5), frozenset(shared)
 
 
 def features(row):

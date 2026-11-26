@@ -5,12 +5,17 @@ from railway.db import connect
 from railway.models.ledger import append_event, read_events
 from railway.models.seals import find_bag, public_bag
 from railway.security import proof_hash
+from railway.services.duplicates import screen_new_seal
 
 
 def seal_item(body, user):
     station = user["station_code"]
     try:
         with connect() as db:
+            # Serialise same-train/same-day registrations across stations so two
+            # counters filing the same found receipt concurrently still compare.
+            db.execute("SELECT pg_advisory_xact_lock(hashtext(%s))",
+                       (f"seal-duplicate:{body.train_no}:{body.found_on}",))
             bag = db.execute("""
                 INSERT INTO sealed_bags (seal_id, origin_station, current_station, train_no,
                     found_on, category, color, description, proof_digest, recorded_by)
@@ -18,6 +23,8 @@ def seal_item(body, user):
             """, (body.seal_id, station, station, body.train_no, body.found_on, body.category,
                   body.color, body.description, proof_hash(body.seal_id, body.private_mark), user["email"])).fetchone()
             append_event(db, body.seal_id, user["email"], "seal_created", f"{station} 站创建封袋")
+            screen_new_seal(db, bag, user)
+            bag = find_bag(db, body.seal_id)
     except UniqueViolation as exc:
         raise HTTPException(409, "封签号已使用，须换新封签") from exc
     return public_bag(bag)

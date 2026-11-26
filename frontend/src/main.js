@@ -3,13 +3,14 @@ import {masthead} from './components/layout.js';
 import {showMessage} from './forms.js';
 import {endSession, store} from './store.js';
 import {claims} from './pages/claims.js';
+import {duplicates} from './pages/duplicates.js';
 import {loginPage} from './pages/login.js';
 import {recall} from './pages/recall.js';
 import {registry} from './pages/registry.js';
 import {transfer} from './pages/transfer.js';
 
 const shell = document.getElementById('shell');
-const pages = {registry, recall, transfer, claims};
+const pages = {registry, recall, transfer, claims, duplicates};
 
 async function render() {
   const route = location.hash.slice(1);

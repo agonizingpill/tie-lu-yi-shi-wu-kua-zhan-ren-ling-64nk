@@ -1,6 +1,7 @@
 from fastapi import HTTPException
 
-PUBLIC_FIELDS = "seal_id, origin_station, current_station, train_no, found_on, category, color, description, state, recorded_at"
+PUBLIC_FIELDS = ("seal_id, origin_station, current_station, train_no, found_on, category, color, "
+                 "description, state, duplicate_hold, recorded_at")
 
 
 def find_bag(db, seal_id: str, *, lock=False):

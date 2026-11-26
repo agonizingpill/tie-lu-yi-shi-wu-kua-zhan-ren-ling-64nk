@@ -6,6 +6,19 @@ class BagState(StrEnum):
     RESERVED = "reserved"
     IN_TRANSIT = "in_transit"
     RELEASED = "released"
+    VOIDED = "voided"
+
+
+class DuplicateState(StrEnum):
+    PENDING = "pending"
+    SAME_ITEM = "same_item"
+    TWO_ITEMS = "two_items"
+    MOOT = "moot"
+
+
+class DuplicateVerdict(StrEnum):
+    SAME_ITEM = "same_item"
+    TWO_ITEMS = "two_items"
 
 
 class ClaimState(StrEnum):
